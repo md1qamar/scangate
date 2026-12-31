@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="Before vs After scangate — Sequential Scans & Locking DDL vs ESR Indexes & Safe Migrations">
+  <defs>
+    <pattern id="gridCmp" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1b2330" stroke-width="0.7" />
+    </pattern>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="420" rx="14" fill="#0b0f17" stroke="#232c3b" stroke-width="1.5" />
+  <rect width="1120" height="420" rx="14" fill="url(#gridCmp)" opacity="0.55" />
+
+  <text x="28" y="36" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Why Unit Tests Miss Postgres Meltdowns — Before vs. After scangate</text>
+  <text x="28" y="56" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Measured on the built-in offline demo (node dist/cli.js demo) and 8,000-row benchmark</text>
+
+  <!-- Left Panel -->
+  <rect x="28" y="76" width="474" height="316" rx="10" fill="#111827" stroke="#7f1d1d" stroke-width="1.3" />
+  <rect x="28" y="76" width="474" height="42" rx="10" fill="#231218" />
+  <rect x="28" y="106" width="474" height="12" fill="#231218" />
+  <text x="44" y="102" fill="#fecaca" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="700">UNCHECKED QUERIES &amp; MIGRATIONS</text>
+  <rect x="372" y="85" width="116" height="24" rx="5" fill="#450a0a" stroke="#dc2626" stroke-width="1" />
+  <text x="430" y="101" text-anchor="middle" fill="#fca5a5" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">0/100 · Grade F</text>
+
+  <rect x="44" y="132" width="442" height="42" rx="6" fill="#1a1218" stroke="#3f1d28" stroke-width="1" />
+  <text x="54" y="150" fill="#f87171" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">SG-DDL-001</text>
+  <text x="142" y="150" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">CREATE INDEX ... (no CONCURRENTLY)</text>
+  <text x="142" y="166" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Holds SHARE lock, stalling all production writes</text>
+
+  <rect x="44" y="182" width="442" height="42" rx="6" fill="#1a1218" stroke="#3f1d28" stroke-width="1" />
+  <text x="54" y="200" fill="#f87171" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">SG-IDX-002</text>
+  <text x="142" y="200" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">title ILIKE '%engineer%'</text>
+  <text x="142" y="216" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Scans all 8,000 rows (100 pages) without pg_trgm</text>
+
+  <rect x="44" y="232" width="442" height="42" rx="6" fill="#1f1710" stroke="#78350f" stroke-width="1" />
+  <text x="54" y="250" fill="#fb923c" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">SG-IDX-004</text>
+  <text x="142" y="250" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Index (created_at) vs org_id, status</text>
+  <text x="142" y="266" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Triggers disk sort (4,120 kB) + 93% filter discard</text>
+
+  <rect x="44" y="282" width="442" height="42" rx="6" fill="#231116" stroke="#991b1b" stroke-width="1" />
+  <text x="54" y="300" fill="#fda4af" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">SG-QRY-001</text>
+  <text x="142" y="300" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">for (job of jobs) db.query(...)</text>
+  <text x="142" y="316" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">201 SQL roundtrips &amp; 20,206 rows evaluated</text>
+
+  <rect x="44" y="332" width="442" height="44" rx="6" fill="#19160d" stroke="#78350f" stroke-width="1" />
+  <text x="54" y="351" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">SG-QRY-002</text>
+  <text x="142" y="351" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">LOWER(email) + SELECT * + OFFSET 200</text>
+  <text x="142" y="367" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Bypasses B-tree &amp; blocks Index-Only Scans</text>
+
+  <!-- Center Transition -->
+  <line x1="510" y1="234" x2="606" y2="234" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <rect x="512" y="200" width="96" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+  <text x="560" y="219" text-anchor="middle" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">scangate</text>
+  <text x="560" y="254" text-anchor="middle" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">ZERO LLM</text>
+
+  <!-- Right Panel -->
+  <rect x="618" y="76" width="474" height="316" rx="10" fill="#111827" stroke="#065f46" stroke-width="1.3" />
+  <rect x="618" y="76" width="474" height="42" rx="10" fill="#0d221c" />
+  <rect x="618" y="106" width="474" height="12" fill="#0d221c" />
+  <text x="634" y="102" fill="#a7f3d0" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="700">SCANGATE FIX &amp; HARDENED SCHEMA</text>
+  <rect x="960" y="85" width="118" height="24" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="1019" y="101" text-anchor="middle" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">100/100 · Grade A</text>
+
+  <rect x="634" y="132" width="442" height="42" rx="6" fill="#0d221c" stroke="#065f46" stroke-width="1" />
+  <text x="644" y="150" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[LOCK SAFE]</text>
+  <text x="734" y="150" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">SET lock_timeout = '2s'; CONCURRENTLY</text>
+  <text x="734" y="166" fill="#a7f3d0" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">Non-blocking index build + NOT VALID constraint</text>
+
+  <rect x="634" y="182" width="442" height="42" rx="6" fill="#0d1b1e" stroke="#1e3a5f" stroke-width="1" />
+  <text x="644" y="200" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[PG_TRGM]</text>
+  <text x="734" y="200" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">USING gin (title gin_trgm_ops)</text>
+  <text x="734" y="216" fill="#93c5fd" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">33.76x fewer rows scanned (8,000 &#x2192; 237 rows)</text>
+
+  <rect x="634" y="232" width="442" height="42" rx="6" fill="#15162a" stroke="#4338ca" stroke-width="1" />
+  <text x="644" y="250" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[ESR B-TREE]</text>
+  <text x="734" y="250" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">ON jobs (org_id, status, created_at DESC)</text>
+  <text x="734" y="266" fill="#c4b5fd" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">400x scan reduction (8,000 &#x2192; 20 rows, 0 sorts)</text>
+
+  <rect x="634" y="282" width="442" height="42" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="644" y="300" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[BATCHED]</text>
+  <text x="734" y="300" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">WHERE id = ANY($1) + FK index</text>
+  <text x="734" y="316" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="10.5">101.03x fewer rows evaluated (201 &#x2192; 2 queries)</text>
+
+  <rect x="634" y="332" width="442" height="44" rx="6" fill="#082a1e" stroke="#10b981" stroke-width="1.2" />
+  <text x="644" y="358" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">&#x2713; PASS</text>
+  <text x="734" y="358" fill="#ecfdf5" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Keyset cursor + expr index + projected cols</text>
+</svg>

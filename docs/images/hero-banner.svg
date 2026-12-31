@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="scangate — Zero-LLM PostgreSQL & ORM Query-Plan, ESR Index & Migration Gate">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0b1f2a" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <pattern id="heroGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5" />
+  <rect width="1200" height="320" rx="16" fill="url(#heroGrid)" opacity="0.45" />
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentGrad)" />
+
+  <!-- Top Pill -->
+  <rect x="44" y="34" width="332" height="26" rx="13" fill="#0c2438" stroke="#0284c7" stroke-width="1" />
+  <circle cx="62" cy="47" r="4" fill="#34d399" />
+  <text x="74" y="51" fill="#7dd3fc" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">ZERO-LLM POSTGRESQL &amp; ORM QUERY GATE</text>
+
+  <!-- Title & Tagline -->
+  <text x="44" y="122" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2">scangate</text>
+  <text x="304" y="120" fill="url(#accentGrad)" font-family="SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700">v0.1.0</text>
+
+  <text x="44" y="160" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Catch sequential scans, misordered ESR composite indexes, N+1 loops,</text>
+  <text x="44" y="186" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">EXPLAIN plan regressions, and blocking DDL locks before merge.</text>
+
+  <!-- Feature Pills -->
+  <rect x="44" y="222" width="194" height="28" rx="6" fill="#111827" stroke="#334155" stroke-width="1" />
+  <text x="141" y="240" text-anchor="middle" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">SQL · Prisma · Drizzle · Django</text>
+
+  <rect x="248" y="222" width="150" height="28" rx="6" fill="#111827" stroke="#334155" stroke-width="1" />
+  <text x="323" y="240" text-anchor="middle" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="11">ESR Index Synthesis</text>
+
+  <rect x="408" y="222" width="158" height="28" rx="6" fill="#111827" stroke="#334155" stroke-width="1" />
+  <text x="487" y="240" text-anchor="middle" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="11">EXPLAIN JSON Walker</text>
+
+  <rect x="576" y="222" width="166" height="28" rx="6" fill="#111827" stroke="#334155" stroke-width="1" />
+  <text x="659" y="240" text-anchor="middle" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="11">CONCURRENTLY DDL Gate</text>
+
+  <rect x="44" y="262" width="222" height="28" rx="6" fill="#06281e" stroke="#10b981" stroke-width="1" />
+  <text x="155" y="280" text-anchor="middle" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">100% Local · 0 Paid APIs · SARIF</text>
+
+  <!-- Right Benchmark Summary Card -->
+  <rect x="816" y="34" width="340" height="254" rx="12" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.3" />
+  <rect x="816" y="34" width="340" height="38" rx="12" fill="#102238" />
+  <rect x="816" y="60" width="340" height="12" fill="#102238" />
+  <text x="836" y="58" fill="#93c5fd" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">VERIFIED LOCAL BENCH (12,000 ROWS)</text>
+
+  <!-- Row 1 -->
+  <rect x="834" y="88" width="304" height="54" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1" />
+  <text x="850" y="114" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="22" font-weight="800">600x</text>
+  <text x="932" y="109" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">ESR Composite Scan Drop</text>
+  <text x="932" y="127" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">12,000 &#x2192; 20 rows (0 sorts)</text>
+
+  <!-- Row 2 -->
+  <rect x="834" y="152" width="304" height="54" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1" />
+  <text x="850" y="178" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="22" font-weight="800">34.6x</text>
+  <text x="932" y="173" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">GIN pg_trgm Search Drop</text>
+  <text x="932" y="191" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">12,000 &#x2192; 347 rows (ILIKE)</text>
+
+  <!-- Row 3 -->
+  <rect x="834" y="216" width="304" height="54" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1" />
+  <text x="850" y="242" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="22" font-weight="800">100.9x</text>
+  <text x="932" y="237" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">N+1 Batch Reduction</text>
+  <text x="932" y="255" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">201 queries &#x2192; 2 batched (ANY)</text>
+</svg>
